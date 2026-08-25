@@ -270,6 +270,7 @@ func (f *Flow) Default() *DefinedTask {
 }
 
 // SetDefault sets a task to run when none is explicitly provided.
+// Passing nil clears the default task.
 // It panics in case of any error.
 func SetDefault(task *DefinedTask) {
 	DefaultFlow.SetDefault(task)
