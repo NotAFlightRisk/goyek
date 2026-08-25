@@ -37,7 +37,7 @@ import (
 	"github.com/goyek/x/cmd"
 )
 
-var msg = flag.String("msg", "greeting message", "Hello world!")
+var msg = flag.String("msg", "Hello world!", "greeting message")
 
 var hello = goyek.Define(goyek.Task{
 	Name:  "hello",
@@ -85,6 +85,7 @@ Expected output:
 
 ```out
 Usage of build: [tasks] [flags] [--] [args]
+Default task: hello
 Tasks:
   hello  demonstration
 Flags:
@@ -93,7 +94,7 @@ Flags:
   -long-run duration
         print when a task takes longer (default 1m0s)
   -msg string
-        Hello world! (default "greeting message")
+        greeting message (default "Hello world!")
   -no-color
         disable colorizing output
   -no-deps
@@ -113,7 +114,7 @@ Example output:
 
 ```out
 ===== TASK  hello
-      hello.go:16: greeting message
+      hello.go:16: Hello world!
       hello.go:17: Exec: go version
 go version go1.24.0 linux/amd64
 ----- PASS: hello (0.12s)
